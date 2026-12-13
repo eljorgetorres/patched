@@ -1,0 +1,17 @@
+# Generic scrub patterns for scripts/scrub-check.sh
+# One extended regular expression per line. Lines starting with # are comments.
+# Format: label<TAB>regex
+email	[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}
+url	https?://[^ )>"'`]+|\bwww\.[A-Za-z0-9-]+\.[a-z]{2,}
+hostname	\b[A-Za-z0-9-]+\.(com|net|org|io|app|dev|co|ai|me|us|edu|gov|xyz|info|biz)\b
+ipv4	\b([0-9]{1,3}\.){3}[0-9]{1,3}\b
+phone	(\+?[0-9]{1,2}[ .-]?)?\(?[0-9]{3}\)?[ .-][0-9]{3}[ .-][0-9]{4}\b
+aws-key	\bAKIA[0-9A-Z]{16}\b
+github-token	\bgh[pousr]_[A-Za-z0-9]{20,}\b
+secret-key	\bsk[-_](live|test|proj)?[-_]?[A-Za-z0-9_-]{16,}\b
+jwt	\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b
+supabase-key	\bsb_(secret|publishable)_[A-Za-z0-9_-]{10,}\b
+private-key	-----BEGIN [A-Z ]*PRIVATE KEY-----
+slack-token	\bxox[abprs]-[A-Za-z0-9-]{10,}\b
+project-ref	\b[a-z]{20}\.supabase\.co\b
+deploy-host	\b[a-z0-9-]+\.(vercel\.app|netlify\.app|pages\.dev|supabase\.co)\b

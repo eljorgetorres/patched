@@ -1,0 +1,12 @@
+# Reviewed exceptions for scripts/scrub-check.sh: one extended regex per line.
+# A hit whose "file:line:match" text matches any line here is not reported.
+# Public documentation links in references
+^findings/.*https?://(vercel\.com|supabase\.com|cheatsheetseries\.owasp\.org)/
+^findings/.*\b(vercel\.com|supabase\.com|owasp\.org)\b
+# Reserved example domain used in samples
+\bexample\.com\b
+# The commit author rule, which must name the maintainer's own no-reply address
+^PUBLISHING-RULES\.md:[0-9]+:.*([0-9]+\+)?[A-Za-z0-9-]*@?users\.noreply\.github\.com
+^PUBLISHING-RULES\.md:[0-9]+:.*github\.com
+^PUBLISHING-RULES\.md:[0-9]+:git -c user\.name=
+^LICENSE:[0-9]+:Copyright \(c\)
