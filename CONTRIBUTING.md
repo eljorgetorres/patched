@@ -1,13 +1,8 @@
 # Contributing
 
-Thanks for reading. This page explains how entries are added and how outside contributions work.
+This page shows how to add a finding, a personal lesson, or a skill.
 
-## Who can change this repo
-
-- Only the maintainer can push to this repository.
-- Outside contributions come in only through pull requests. The maintainer reviews each one and decides whether to merge it.
-- Workflows started by pull requests from outside contributors need the maintainer's approval before they run.
-- Every pull request must follow [PUBLISHING-RULES.md](PUBLISHING-RULES.md). Entries about systems you don't own, or that aren't fixed yet, won't be merged.
+Contributions are welcome as pull requests. Every entry must follow [PUBLISHING-RULES.md](PUBLISHING-RULES.md): it's about something you own, it's already fixed, and it has no identifiers.
 
 ## Layout
 

@@ -56,10 +56,6 @@ Small, read-only skills for AI coding agents. They run the same kind of check on
 
 The [templates](templates/README.md) are free to copy into your own repository: [finding](templates/finding.md), [personal lesson](templates/personal-lesson.md), and [skill](templates/skill-SKILL.md). Before publishing, follow the [redaction guide](templates/REDACTION-GUIDE.md), which walks through removing identifiers step by step.
 
-## Contributing
-
-Only the maintainer pushes here. Outside contributions come in only through pull requests that the maintainer reviews and approves. See [CONTRIBUTING.md](CONTRIBUTING.md) and [PUBLISHING-RULES.md](PUBLISHING-RULES.md).
-
 ## What this isn't
 
 - Not a formal penetration test.
