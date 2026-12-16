@@ -26,6 +26,8 @@ I only write up things that are already fixed. I describe the kind of mistake, n
 | [F-001](findings/F-001-privileged-keys-on-preview.md) | Privileged keys were also available to preview deployments | Medium | secrets-scoping |
 | [F-002](findings/F-002-public-bucket-listing-and-limits.md) | A public storage bucket could be listed, and table security didn't cover it | Medium | storage-access |
 | [F-003](findings/F-003-in-memory-rate-limit-on-serverless.md) | A rate limit kept in memory didn't limit anything on serverless | Medium | rate-limiting |
+| [F-004](findings/F-004-internal-source-folders-downloadable.md) | Internal source folders were downloadable because the host served the whole project | High | source-exposure |
+| [F-005](findings/F-005-small-default-leaks.md) | Small default leaks: a framework banner header and a missing .env ignore rule | Low | defaults-and-hygiene |
 
 Each write-up has the same parts: what happened, why it matters, root cause, the fix, how to check your own project, and references.
 
