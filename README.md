@@ -30,6 +30,7 @@ I only write up things that are already fixed. I describe the kind of mistake, n
 | [F-005](findings/F-005-small-default-leaks.md) | Small default leaks: a framework banner header and a missing .env ignore rule | Low | defaults-and-hygiene |
 | [F-006](findings/F-006-auth-callback-revealed-private-sign-in.md) | An auth callback revealed the private sign-in page to strangers | Medium | information-disclosure |
 | [F-007](findings/F-007-platform-default-address-served-site.md) | The platform's default address kept serving the site beside the real domain | Medium | host-canonicalization |
+| [F-008](findings/F-008-wildcard-cors-on-static-files.md) | Static pages were shared across origins, and local addresses were allowed in production | Low | cross-origin-policy |
 
 Each write-up has the same parts: what happened, why it matters, root cause, the fix, how to check your own project, and references.
 
