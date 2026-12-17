@@ -28,6 +28,8 @@ I only write up things that are already fixed. I describe the kind of mistake, n
 | [F-003](findings/F-003-in-memory-rate-limit-on-serverless.md) | A rate limit kept in memory didn't limit anything on serverless | Medium | rate-limiting |
 | [F-004](findings/F-004-internal-source-folders-downloadable.md) | Internal source folders were downloadable because the host served the whole project | High | source-exposure |
 | [F-005](findings/F-005-small-default-leaks.md) | Small default leaks: a framework banner header and a missing .env ignore rule | Low | defaults-and-hygiene |
+| [F-006](findings/F-006-auth-callback-revealed-private-sign-in.md) | An auth callback revealed the private sign-in page to strangers | Medium | information-disclosure |
+| [F-007](findings/F-007-platform-default-address-served-site.md) | The platform's default address kept serving the site beside the real domain | Medium | host-canonicalization |
 
 Each write-up has the same parts: what happened, why it matters, root cause, the fix, how to check your own project, and references.
 
