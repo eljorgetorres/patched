@@ -54,24 +54,68 @@ if [ ${#files[@]} -eq 0 ]; then echo "no files to scan"; exit 0; fi
 
 found=0
 
+# grep exit codes: 0 = matches, 1 = no matches, >1 = error.
+# Errors must fail the scan; discarding stderr would hide a broken regex.
+run_grep() {
+  local output status
+  output=$(grep "$@")
+  status=$?
+  if [ "$status" -gt 1 ]; then
+    echo "scrub-check: grep exited ${status}" >&2
+    return 2
+  fi
+  printf '%s' "$output"
+  return 0
+}
+
 # Drop hits that match an allowlist regex (reviewed, public, non-identifying).
 filter_allowed() {
-  if [ -f "$allow_file" ]; then
-    grep -vEif <(grep -vE '^[[:space:]]*(#|$)' "$allow_file") || true
-  else
-    cat
+  local input allow_patterns allow_status filtered grep_status
+  input=$(cat)
+  if [ ! -f "$allow_file" ]; then
+    printf '%s' "$input"
+    return 0
   fi
+  allow_patterns=$(grep -vE '^[[:space:]]*(#|$)' "$allow_file")
+  allow_status=$?
+  if [ "$allow_status" -gt 1 ]; then
+    echo "scrub-check: failed to parse allowlist" >&2
+    return 2
+  fi
+  if [ -z "$allow_patterns" ]; then
+    printf '%s' "$input"
+    return 0
+  fi
+  filtered=$(printf '%s\n' "$input" | grep -vEif <(printf '%s\n' "$allow_patterns"))
+  grep_status=$?
+  # grep -v returns 1 when every line is filtered out.
+  if [ "$grep_status" -gt 1 ]; then
+    echo "scrub-check: allowlist grep exited ${grep_status}" >&2
+    return 2
+  fi
+  printf '%s' "$filtered"
+  return 0
+}
+
+emit_hits() {
+  local label="$1"
+  local hits="$2"
+  local hit
+  [ -n "$hits" ] || return 0
+  while IFS= read -r hit; do
+    [ -n "$hit" ] || continue
+    echo "[$label] $hit"
+    found=1
+  done <<< "$hits"
 }
 
 # Generic patterns
 while IFS=$'\t' read -r label regex; do
   case "$label" in ''|'#'*) continue ;; esac
   [ -n "$regex" ] || continue
-  while IFS= read -r hit; do
-    [ -n "$hit" ] || continue
-    echo "[$label] $hit"
-    found=1
-  done < <(grep -nEIo -e "$regex" -- "${files[@]}" 2>/dev/null | filter_allowed)
+  hits=$(run_grep -nEIo -e "$regex" -- "${files[@]}") || exit 2
+  hits=$(printf '%s' "$hits" | filter_allowed) || exit 2
+  emit_hits "$label" "$hits"
 done < "$patterns_file"
 
 # Private denylist (case-insensitive, fixed strings unless prefixed with "re:")
@@ -79,15 +123,12 @@ if [ -n "$denylist" ]; then
   while IFS= read -r term; do
     case "$term" in ''|'#'*) continue ;; esac
     if [[ "$term" == re:* ]]; then
-      hits=$(grep -nEIi -e "${term#re:}" -- "${files[@]}" 2>/dev/null)
+      hits=$(run_grep -nEIi -e "${term#re:}" -- "${files[@]}") || exit 2
     else
-      hits=$(grep -nFIi -e "$term" -- "${files[@]}" 2>/dev/null)
+      hits=$(run_grep -nFIi -e "$term" -- "${files[@]}") || exit 2
     fi
-    hits=$(printf '%s' "$hits" | filter_allowed)
-    if [ -n "$hits" ]; then
-      while IFS= read -r hit; do echo "[denylist] $hit"; done <<< "$hits"
-      found=1
-    fi
+    hits=$(printf '%s' "$hits" | filter_allowed) || exit 2
+    emit_hits "denylist" "$hits"
   done < "$denylist"
 fi
 
