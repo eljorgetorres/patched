@@ -14,7 +14,7 @@ findings/              app and project findings, F-NNN-short-slug.md
 personal/              personal-security lessons, P-NNN-short-slug.md
 skills/                agent skills, skills/<name>/SKILL.md
 templates/             templates and the redaction guide
-scripts/               scrub check and its generic patterns
+scripts/               scrub check, generic patterns, and scrub tests
 ```
 
 ## Add a finding
@@ -44,6 +44,7 @@ scripts/               scrub check and its generic patterns
 
 ```sh
 scripts/scrub-check.sh
+scripts/test-scrub-check.sh
 scripts/scrub-check.sh --denylist /path/outside/the/repo/private-denylist.txt
 git -c user.name="<your name>" -c user.email="<your own no-reply address>" commit
 git log -1 --format='%an <%ae> | %cn <%ce>'
