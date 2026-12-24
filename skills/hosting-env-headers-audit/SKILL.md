@@ -22,6 +22,8 @@ For a project on Vercel or a similar host, with the owner's permission.
 - Firewall or WAF: note whether a custom rate-limit rule exists on form and other unauthenticated POST paths. Do not load-test a live rule.
 - Response headers on the canonical host vs on platform aliases (HSTS differences are common).
 - Whether `X-Powered-By` is hidden, production source maps are off, and test-only routes are closed (flags and secrets not present on the project).
+- Content security policy: whether `script-src` allows `'unsafe-inline'` or `'unsafe-eval'`, whether a nonce changes on every request, and whether more than one policy header is sent.
+- HSTS: lifetime, `includeSubDomains`, and whether every subdomain in use works over HTTPS.
 
 ## How to recommend a change
 
