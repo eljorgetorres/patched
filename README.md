@@ -50,7 +50,8 @@ Short lessons from hardening my own accounts, domains, and repositories. Each on
 | [P-004](personal/P-004-passkey-for-registrar-login.md) | Protect the domain registrar login with a passkey | accounts |
 | [P-005](personal/P-005-protect-default-branch-and-outside-contributions.md) | Protect the default branch and require approval for outside contributions | code-hosting |
 | [P-006](personal/P-006-commit-author-identity.md) | Check who your commits are credited to | code-hosting |
-| [P-007](personal/P-007-restrict-certificate-issuers-with-caa.md) | Limit which certificate authorities can issue certificates for your domains | email-and-dns |
+| [P-007](personal/P-007-lock-phone-number-at-carrier.md) | Lock your phone number at the mobile carrier against SIM swaps | sim-swap |
+| [P-008](personal/P-008-restrict-certificate-issuers-with-caa.md) | Limit which certificate authorities can issue certificates for your domains | email-and-dns |
 
 ## Skills
 

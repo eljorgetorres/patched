@@ -1,11 +1,11 @@
 ---
-id: P-007
+id: P-008
 title: Limit which certificate authorities can issue certificates for your domains
 category: email-and-dns
 area: personal
 ---
 
-# P-007: Limit which certificate authorities can issue certificates for your domains
+# P-008: Limit which certificate authorities can issue certificates for your domains
 
 **Category:** email-and-dns
 
