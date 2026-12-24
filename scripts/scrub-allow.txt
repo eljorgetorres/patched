@@ -3,8 +3,12 @@
 # Public documentation links in references
 ^findings/.*https?://(vercel\.com|supabase\.com|cheatsheetseries\.owasp\.org)/
 ^findings/.*\b(vercel\.com|supabase\.com|owasp\.org)\b
-^findings/.*https?://(developer\.mozilla\.org|www\.w3\.org|www\.rfc-editor\.org)/
-^findings/.*\b(mozilla\.org|w3\.org|rfc-editor\.org)\b
+# Reviewed documentation links (MDN, W3C, RFC Editor) in findings/: the URL hit must be exactly one of these links
+^findings/[^:]+:[0-9]+:https:\/\/developer\.mozilla\.org/en-US/docs/Web/HTTP/Reference/Headers/(Content-Security-Policy/script-src|Strict-Transport-Security)$
+^findings/[^:]+:[0-9]+:https:\/\/www\.w3\.org/TR/CSP3/$
+^findings/[^:]+:[0-9]+:https:\/\/www\.rfc-editor\.org/rfc/rfc6797$
+# ...and the hostname hit those links produce must be exactly the bare host
+^findings/[^:]+:[0-9]+:(mozilla|w3|rfc-editor)\.org$
 # Reserved example domain used in samples
 \bexample\.com\b
 # The commit author rule, which must name the maintainer's own no-reply address
