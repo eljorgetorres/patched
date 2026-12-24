@@ -12,7 +12,7 @@ Reusable starting points for security write-ups. Copy them into your own reposit
 ## How to use them
 
 1. Copy the template you need into your repository.
-2. Rename it with the next number and a short slug, for example `findings/F-004-short-slug.md` or `personal/P-007-short-slug.md`. For a skill, create a folder named after the skill and save the file as `SKILL.md` inside it.
+2. Rename it with the next unused number and a short slug, for example `findings/F-NNN-short-slug.md` or `personal/P-NNN-short-slug.md`. For a skill, create a folder named after the skill and save the file as `SKILL.md` inside it.
 3. Fill in every section. Delete the placeholder text.
 4. Run the steps in [REDACTION-GUIDE.md](REDACTION-GUIDE.md) before you commit.
 5. Add the entry to your README index.

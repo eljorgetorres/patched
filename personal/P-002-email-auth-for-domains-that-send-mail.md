@@ -23,14 +23,14 @@ If a domain sends mail but has no DMARC record, or its SPF doesn't list every se
    ```
 
    (The include above is a placeholder, not a real provider.)
-3. Confirmed DKIM was turned on at the mailbox provider and its DKIM record was published.
+3. Confirmed DKIM was turned on at each service that sends as the domain, and that each one's DKIM record was published in DNS.
 4. Published DMARC at monitoring only (`p=none`), as a starting point that doesn't affect delivery:
 
    ```
    v=DMARC1; p=none
    ```
 
-5. Left out a reporting address (`rua`), because reporting addresses are public.
+5. Made a deliberate choice about a reporting address (`rua`). Reports show who is sending as the domain, which helps before tightening the policy. Because the address is public, use a dedicated one, never a personal address.
 
 ## How to verify
 
@@ -38,6 +38,12 @@ If a domain sends mail but has no DMARC record, or its SPF doesn't list every se
 dig +short TXT example.com
 dig +short TXT _dmarc.example.com
 ```
+
+```sh
+dig +short TXT <selector>._domainkey.example.com
+```
+
+Use the selector your sending service gives you. You should see a DKIM record with a public key.
 
 Check that there is one SPF record, that it lists each sender, and that the DMARC record is published. Send a test message to an account you control and look at the authentication results in the message headers.
 

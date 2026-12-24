@@ -27,6 +27,7 @@ Run this only against sites the owner asked you to check.
 - CORS on documents vs on form or API endpoints.
 - Verbose errors, stack traces, and debug or playground routes in production.
 - Public APIs: method allow-lists, generic errors, presence of a rate limit (do not POST to test it).
+- Source and configuration files of server apps on hosts that serve deployment files before rewrites. Request repository paths directly, not only linked paths.
 
 ## How to report
 
